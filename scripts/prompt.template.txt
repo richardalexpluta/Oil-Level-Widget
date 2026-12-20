@@ -1,0 +1,27 @@
+You are setting up the "Oil Level" widget for my iPhone Home Screen, using Claude's built-in widget builder. It logs my car's dipstick oil level with one tap and shows the oil facts of my car.
+
+Project page: https://github.com/richardalexpluta/Oil-Level-Widget (open it for the newest version if you can. If you can't, everything you need is in this message.)
+
+HOW TO WORK
+1. Follow the SETUP RULES below, in order. Start by interviewing me about my car, one short question at a time. Build nothing until every answer is in and every oil number has a source.
+2. The WIDGET CODE below is the exact widget. Only the CAR block at the top changes. Do not change the layout, the colours or the 0-8 step logic, and do not "improve" them. Build the widget from this code. If you can only build from a description, use the DESIGN SPEC and make the behaviour identical to the code.
+3. Never invent an oil number. If you cannot find it in a source, set it to null and tell me.
+4. When the widget works, tell me how to add it to my Home Screen: touch and hold the Home Screen > Edit > Add Widget > Claude > swipe to Widgets > Add Widget > Choose, then pick this widget.
+
+DESIGN SPEC (what the finished widget looks like)
+- State is one whole number from 0 to 9: 0 to 8 are the steps between MIN and MAX on the dipstick, 9 = over MAX. The status icon, the bar colour and the words all come from it. Never read = "Not checked".
+- Colours: 0-2 red with a warning icon (0-1 "Fill up", 2 "Low"), 3 amber with a check, 4-8 green with a check (8 = "Full"), 9 orange with a warning ("Overfilled").
+- Top: the car name and the time of the last check with a clock icon. Middle: a dipstick bar with MIN, middle and MAX ticks, filled up to the level. The - and + buttons log the level in whole steps.
+- Medium and large sizes show the car photo (or a silhouette in the car's paint colour when there is no photo) beside the bar. Large adds a car report (approval, oil capacity, MIN to MAX). The extra-large sizes add model, engine, oil and the last 7 days.
+- No "x/8" number on the Home Screen sizes. The Lock Screen versions keep it.
+- Small size: the - and + buttons are centred under the bar.
+- Background follows the iPhone's appearance and the car's paint: light mode white (light gray for a white car), dark mode black (dark gray for a black car).
+- The "to MAX" line shows litres from the sourced MIN to MAX volume. With no sourced volume it says steps instead, never an invented amount.
+
+SETUP RULES (SETUP.md)
+
+{{SETUP}}
+
+WIDGET CODE (widget.js)
+
+{{WIDGET}}

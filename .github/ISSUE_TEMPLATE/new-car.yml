@@ -1,0 +1,60 @@
+name: New car
+description: Share a car's oil numbers, or ask for one to be added as an example
+title: "[Car] <brand> <model> <generation> <engine>"
+labels: ["new-car"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every number needs a source. Owner's manual first, then the maker's service data, then a parts catalogue that lists the engine code. Forums are not a source. Leave a number out if you can't source it.
+  - type: input
+    id: car
+    attributes:
+      label: Car (brand, model, generation, year)
+      placeholder: "MINI Clubman R55 Cooper 1.6i, 2008"
+    validations:
+      required: true
+  - type: input
+    id: engine
+    attributes:
+      label: Engine (code and power)
+      placeholder: "N12B16A · 88 kW"
+    validations:
+      required: true
+  - type: input
+    id: oil
+    attributes:
+      label: Oil viscosity and approval
+      placeholder: "5W-30, BMW LL-01"
+    validations:
+      required: true
+  - type: input
+    id: capacity
+    attributes:
+      label: Oil capacity with filter, litres
+      placeholder: "4.2"
+  - type: input
+    id: minmax
+    attributes:
+      label: Litres between MIN and MAX on the dipstick
+      description: From the owner's manual, not a forum guess.
+      placeholder: "1.0"
+  - type: textarea
+    id: sources
+    attributes:
+      label: Source for each number
+      description: Document name and page, or link.
+      placeholder: "Capacity: owner's manual p. 212. MIN to MAX: owner's manual p. 198."
+    validations:
+      required: true
+  - type: textarea
+    id: car-block
+    attributes:
+      label: Proposed CAR block (optional)
+      render: js
+  - type: checkboxes
+    id: photo
+    attributes:
+      label: Photo (only if you attach one)
+      options:
+        - label: The photo is my own, or I have the owner's permission. It is not a press photo and has no logo. The number plate is covered.

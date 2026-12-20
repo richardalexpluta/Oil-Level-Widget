@@ -1,0 +1,43 @@
+name: Bug report
+description: The widget looks wrong, a tap doesn't stick, or setup went off the rails
+labels: ["bug"]
+body:
+  - type: input
+    id: ios
+    attributes:
+      label: iOS version, device and Claude app version
+      placeholder: "iOS 26.4, iPhone 16, Claude 1.x"
+    validations:
+      required: true
+  - type: dropdown
+    id: size
+    attributes:
+      label: Widget size
+      options: [Small, Medium, Large, Extra large, Lock Screen]
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Home Screen mode
+      options: [Light, Dark, Tinted, Clear]
+    validations:
+      required: true
+  - type: dropdown
+    id: how
+    attributes:
+      label: How did you set it up?
+      options: [Pasted PROMPT.md, Gave Claude the repo link, Edited widget.js myself]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened vs. what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot or screen recording
+      description: Drag it in here.
