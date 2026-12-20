@@ -58,7 +58,7 @@ const prompt = read("scripts/prompt.template.txt").trimEnd().replace("{{SETUP}}"
 const promptBlock = "```text\n" + prompt + "\n```";
 outputs.set("PROMPT.md", `# Copy this into Claude
 
-This is everything Claude needs to build the Oil Level widget for **your** car: the rules, the widget code and the design. Nothing else to download. (The same block is in the [README](README.md#get-it-for-your-car).)
+This is everything Claude needs to build the Oil Level widget for **your** car: the rules, the widget code and the design. Nothing else to download. (The same block is in the [README](README.md#installation).)
 
 1. Tap the **copy icon** at the top right of the grey block below. It copies the whole block.
 2. Open the **Claude app on your iPhone**, start a **new chat** (not incognito) and paste. Send it.

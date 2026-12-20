@@ -13,24 +13,36 @@ More: [dark](docs/screenshots/mini-medium-dark-ok.jpg), [tinted](docs/screenshot
 
 **It has no sensors.** You read the dipstick, tap `−` or `+`, and the widget remembers the level and when you checked it.
 
-## Get it for your car
+## Installation
 
 **You need:** the latest Claude app on an iPhone with **iOS 26.4 or later**, on a **Claude Pro, Max or Ultra** plan. Claude's widgets are in beta, and the widget builder doesn't work in an incognito chat ([Anthropic's help article](https://support.claude.com/en/articles/18999074)).
 
-1. Open the **Claude app** on your iPhone and start a **new chat**.
-2. Open the box **"Copy the prompt"** right below these steps, tap the **copy icon** in its top-right corner, paste it into the chat and send.
-3. Answer Claude's questions: brand, model, year, engine, fuel, paint colour. Claude looks up the oil numbers **with sources** and shows them to you before it builds anything.
-4. Add the widget: touch and hold the Home Screen → **Edit** → **Add Widget** → **Claude** → swipe to **Widgets** → **Add Widget** → **Choose**, then pick your widget.
-5. Optional, afterwards: Claude offers to put your own car photo in the widget. Without one you get a silhouette in your car's paint colour.
+Open the Claude app on your iPhone, start a **new chat**, and send **one** of these two prompts. Not sure which? Use Option 2, it always works.
+
+### Option 1: shorter, only if your Claude can open links
+
+Tap the copy icon on the box, paste it into the chat and send:
+
+```text
+Set up the oil widget from https://github.com/richardalexpluta/Oil-Level-Widget for my car.
+```
+
+### Option 2: longer, if Claude can't open links
+
+This prompt contains the link **and** everything Claude needs (the rules, the widget code and the design), so it works without opening anything. Tap to open the box, tap the copy icon, paste it into the chat and send:
 
 <details>
-<summary><b>👉 Copy the prompt</b> (tap to open, then tap the copy icon)</summary>
+<summary><b>👉 Copy the longer prompt</b> (tap to open, then tap the copy icon)</summary>
 
 {{PROMPT_BLOCK}}
 
 </details>
 
-The prompt already contains the link to this repo and everything Claude needs, so it works even if your Claude can't open links. Shorter alternative, only if your Claude can open links: *"Set up the oil widget from https://github.com/richardalexpluta/Oil-Level-Widget for my car."*
+### After you send it
+
+1. Answer Claude's questions: brand, model, year, engine, fuel, paint colour. Claude looks up the oil numbers **with sources** and shows them to you before it builds anything.
+2. Add the widget: touch and hold the Home Screen → **Edit** → **Add Widget** → **Claude** → swipe to **Widgets** → **Add Widget** → **Choose**, then pick your widget.
+3. Optional, afterwards: Claude offers to put your own car photo in the widget. Without one you get a silhouette in your car's paint colour.
 
 ## What the widget shows
 
