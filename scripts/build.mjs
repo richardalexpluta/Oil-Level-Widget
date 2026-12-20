@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Regenerates the files that are derived from widget.js and SETUP.md, or checks that they are up to date.
-//   node scripts/build.mjs           write examples/*.js and PROMPT.md
+//   node scripts/build.mjs           write examples/*.js, PROMPT.md and README.md
 //   node scripts/build.mjs --check   change nothing; exit 1 if anything is out of date or invalid
 // widget.js is the single source of truth. An example car file is that file with only its header + CAR block
 // swapped, so edit the CAR block of an example by hand and everything below it is regenerated.
@@ -55,22 +55,23 @@ for (const name of fs.readdirSync(exampleDir).filter((n) => n.endsWith(".js")).s
 const setup = read("SETUP.md").trim();
 if (setup.includes("```")) errors.push("SETUP.md must not contain triple backticks (it is embedded in PROMPT.md)");
 const prompt = read("scripts/prompt.template.txt").trimEnd().replace("{{SETUP}}", () => setup).replace("{{WIDGET}}", () => master.trim());
+const promptBlock = "```text\n" + prompt + "\n```";
 outputs.set("PROMPT.md", `# Copy this into Claude
 
-This is everything Claude needs to build the Oil Level widget for **your** car: the rules, the widget code and the design. Nothing else to download.
+This is everything Claude needs to build the Oil Level widget for **your** car: the rules, the widget code and the design. Nothing else to download. (The same block is in the [README](README.md#get-it-for-your-car).)
 
 1. Tap the **copy icon** at the top right of the grey block below. It copies the whole block.
 2. Open the **Claude app on your iPhone**, start a **new chat** (not incognito) and paste. Send it.
 3. Answer Claude's questions about your car. Done when it says the widget is ready.
 
-> Needs a Claude Pro, Max or Ultra plan and iOS 26.4 or later. See the [README](README.md) for details.
+> Needs a Claude Pro, Max or Ultra plan and iOS 26.4 or later.
 
-\`\`\`text
-${prompt}
-\`\`\`
+${promptBlock}
 
 <sub>Generated from [\`SETUP.md\`](SETUP.md) and [\`widget.js\`](widget.js) by \`node scripts/build.mjs\`. Do not edit by hand.</sub>
 `);
+// README.md: scripts/readme.template.md with the same block placed under the install steps.
+outputs.set("README.md", read("scripts/readme.template.md").replace("{{PROMPT_BLOCK}}", () => promptBlock));
 
 if (errors.length) { console.error(errors.map((e) => "✗ " + e).join("\n")); process.exit(1); }
 

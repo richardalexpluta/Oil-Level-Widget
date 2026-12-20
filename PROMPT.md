@@ -1,12 +1,12 @@
 # Copy this into Claude
 
-This is everything Claude needs to build the Oil Level widget for **your** car: the rules, the widget code and the design. Nothing else to download.
+This is everything Claude needs to build the Oil Level widget for **your** car: the rules, the widget code and the design. Nothing else to download. (The same block is in the [README](README.md#get-it-for-your-car).)
 
 1. Tap the **copy icon** at the top right of the grey block below. It copies the whole block.
 2. Open the **Claude app on your iPhone**, start a **new chat** (not incognito) and paste. Send it.
 3. Answer Claude's questions about your car. Done when it says the widget is ready.
 
-> Needs a Claude Pro, Max or Ultra plan and iOS 26.4 or later. See the [README](README.md) for details.
+> Needs a Claude Pro, Max or Ultra plan and iOS 26.4 or later.
 
 ```text
 You are setting up the "Oil Level" widget for my iPhone Home Screen, using Claude's built-in widget builder. It logs my car's dipstick oil level with one tap and shows the oil facts of my car.
